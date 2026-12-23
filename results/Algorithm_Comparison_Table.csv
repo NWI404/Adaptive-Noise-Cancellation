@@ -1,0 +1,6 @@
+Algorithm,Tuned mu / lambda,M (taps),SNR out whole file (dB),SNR out steady (dB),Improvement steady (dB),Convergence (ms),CPU time (s)
+LMS,mu = 0.0004564,8,24.79,26.57,25.77,156.1,0.5
+NLMS,mu = 0.003,8,24.68,26.96,26.16,188.9,0.5
+NLMS fast-start  <== CHOSEN,mu = 1e-05,8,49.7,54.64,53.84,4.1,0.6
+RLS,lambda = 0.999999 (window 1000000),8,49.96,51.03,50.23,2.8,1.3
+Offline LS (static limit),-,8,53.79,54.58,53.78,NaN,0.1

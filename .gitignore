@@ -1,0 +1,33 @@
+# MATLAB temporary and backup files
+*.asv
+*.m~
+*.autosave
+
+# MATLAB editor and autosave files
+autosave/
+*.mexw64
+*.mexmaci64
+*.mexa64
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Editor and IDE settings
+.vscode/
+.idea/
+
+# MATLAB generated cache
+slprj/
+codegen/
+sfprj/
+
+# Temporary exports
+temp/
+tmp/

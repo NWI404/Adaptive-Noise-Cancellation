@@ -1,0 +1,82 @@
+ADAPTIVE NOISE CANCELLATION - DETAILED RUN REPORT
+Generated: 2026-12-16 23:37:59
+
+DECISION  (automatic selection)
+Chosen: NLMS fast-start, mu = 1e-05, M = 8 taps
+Why this one:
+  - Best result: 49.7 dB SNR out over the whole file (others: LMS 24.8, NLMS 24.7, RLS 50.0).
+  - Steady-state SNR out 54.6 dB, converges in 4.1 ms, CPU 0.6 s.
+  - Offline least-squares limit for a static path is 53.8 dB: this result is 4.1 dB below it.
+Why not the others:
+  - LMS: 24.9 dB lower, converges in 156.1 ms (one fixed step must trade speed against noise)
+  - NLMS: 25.0 dB lower, converges in 188.9 ms (one fixed step must trade speed against noise)
+  - RLS: -0.3 dB lower, converges in 2.8 ms (more computation per sample (order M^2))
+Filter length: M = 8 selected. SNR out for each length tried: 8: 49.7, 12: 49.4, 16: 49.2, 24: 48.7, 32: 48.5, 48: 48.2, 64: 48.1, 96: 47.8.
+Selection rule: lowest output power (blind, needs no clean signal, so it works on real recordings). Reported SNRs use the known clean signal.
+
+---------------- RESULT ----------------
+Fs = 44100 Hz,  N = 882000 samples (20.0 s)
+NLMS fast-start, M = 8, mu = 1e-05
+CPU time of final run: 0.6 s
+
+Whole file:
+  SNR in  :   0.00 dB
+  SNR out :  49.70 dB
+  Improve :  49.70 dB
+Steady state (2nd half):
+  SNR in  :   0.80 dB
+  SNR out :  54.64 dB
+  Improve :  53.84 dB  (= ERLE)
+Convergence (90% of final): 4.1 ms
+
+Theory (sigma_x^2 = 1), static path:
+  Misadjustment = 0.0000
+  Expected SNR out ~ 53.0 dB
+  Time constant ~ 400000 samples = 9070.3 ms
+
+---------------- PROJECT / RUN DETAILS ----------------
+Project: Adaptive Noise Cancellation (ANC) using adaptive FIR filtering.
+Signal flow: clean source s(n) + scaled noise v(n) = primary input d(n).
+Reference input x(n) contains the noise reference; the adaptive filter estimates the noise path.
+Filter output y(n) estimates the noise component; cleaned output e(n) = d(n) - y(n).
+Ideal objective: make e(n) approach s(n) by minimizing residual noise.
+Voice/music file: why couldn't you stay.mp3
+Noise/reference file: TEST_White noise (ID 1037)_BigSoundBank.com.wav
+Selected noise path: Static room path
+Requested input SNR: 0.00 dB
+Maximum requested duration: 20.00 s
+Actual processed duration: 20.0000 s
+Actual sample rate: 44100 Hz; samples processed: 882000
+Original source sample rates: voice/music 44100 Hz; noise 48000 Hz
+Original channel counts: voice/music 2; noise 1 (processing uses mono)
+Noise/reference is resampled to the voice/music sample rate when the rates differ.
+Adaptive algorithm: NLMS fast-start (FS)
+Filter length: 8 taps
+Parameter value: mu = 1e-05
+Automatic parameter tuning enabled: Yes
+Automatic filter-length selection enabled: Yes
+Blind tuning enabled: Yes
+Noise scaling factor applied: 0.51902186
+Changing noise path enabled: No
+
+Algorithm notes:
+LMS: updates FIR coefficients using the instantaneous error and a fixed step size.
+NLMS: normalizes the LMS update by the reference-vector energy.
+NLMS fast-start: begins with a larger normalized step and exponentially decays to the selected final step.
+RLS: updates coefficients recursively using an inverse-correlation estimate and a forgetting factor.
+Offline LS: batch least-squares reference result shown for a static noise path; it is not an adaptive real-time algorithm.
+
+Metric definitions:
+SNR in = 10 log10(sum(s^2) / sum((d-s)^2)).
+SNR out = 10 log10(sum(s^2) / sum((e-s)^2)).
+SNR improvement = SNR out - SNR in; steady-state values use the second half of the recording.
+ERLE in this report is represented by the steady-state SNR improvement.
+Convergence time is the program estimate for reaching 90 percent of the final residual-noise reduction.
+
+Exported graph guide:
+Waveforms: clean source, noisy primary input, cleaned output, and a steady-state zoom.
+Analysis: residual-noise learning curve, power spectral density, noisy spectrogram, cleaned spectrogram.
+Filter weights: final learned coefficients and coefficient misalignment over time.
+Algorithm comparison: whole-file and second-half SNR improvements for each algorithm.
+Auto-tune curves: trial parameter values versus whole-file SNR output; marker identifies the selected trial.
+Decision & report: selected algorithm, selection rationale, performance metrics, and run configuration.
